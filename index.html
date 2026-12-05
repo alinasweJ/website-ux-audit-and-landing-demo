@@ -3,47 +3,419 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Clean Web & Research Solutions</title>
+  <title>Clean Web Fixes, UX Audits & Structured Research</title>
   <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --dark: #0f172a;
+      --dark-alt: #1e293b;
+      --text: #334155;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --border: #e2e8f0;
+      --success: #059669;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: Arial, sans-serif; line-height: 1.6; color: #1f2937; background: #f9fafb; }
-    header { background: #111827; color: #ffffff; padding: 64px 20px; text-align: center; }
-    header h1 { font-size: 2.2rem; margin-bottom: 12px; }
-    header p { max-width: 640px; margin: 0 auto 24px; color: #d1d5db; }
-    .btn { display: inline-block; background: #2563eb; color: #ffffff; text-decoration: none; padding: 12px 24px; border-radius: 6px; font-weight: bold; }
-    .container { max-width: 960px; margin: 40px auto; padding: 0 20px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
-    .card { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 24px; }
-    .card h2 { font-size: 1.2rem; margin-bottom: 10px; color: #111827; }
-    footer { text-align: center; padding: 28px 20px; color: #6b7280; font-size: 0.9rem; border-top: 1px solid #e5e7eb; margin-top: 48px; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    /* Sticky Top Navbar */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 14px 20px;
+    }
+    .nav-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+    }
+    .brand span { color: #60a5fa; }
+    .nav-links { display: flex; gap: 20px; align-items: center; }
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: #ffffff; }
+    .nav-cta {
+      background: var(--primary);
+      color: #ffffff !important;
+      padding: 7px 14px;
+      border-radius: 6px;
+    }
+
+    /* Hero Section */
+    header {
+      background: linear-gradient(135deg, var(--dark) 0%, var(--dark-alt) 100%);
+      color: #ffffff;
+      padding: 76px 20px 84px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(96, 165, 250, 0.15);
+      color: #93c5fd;
+      border: 1px solid rgba(96, 165, 250, 0.3);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    header h1 {
+      max-width: 760px;
+      margin: 0 auto 16px;
+      font-size: clamp(1.9rem, 4vw, 2.75rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    header p {
+      max-width: 620px;
+      margin: 0 auto 30px;
+      color: #cbd5e1;
+      font-size: 1.08rem;
+    }
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.15s, transform 0.15s;
+    }
+    .btn:hover { background: var(--primary-hover); transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+    }
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.08); }
+
+    /* Shared Layout */
+    .container { max-width: 1040px; margin: 0 auto; padding: 64px 20px; }
+    .section-head { text-align: center; max-width: 620px; margin: 0 auto 42px; }
+    .section-head h2 {
+      font-size: 1.75rem;
+      color: var(--dark);
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+    .section-head p { color: var(--muted); font-size: 1rem; }
+
+    /* Services Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.07);
+    }
+    .icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 16px;
+    }
+    .card h3 { font-size: 1.18rem; color: var(--dark); margin-bottom: 10px; }
+    .card p { font-size: 0.95rem; color: var(--text); margin-bottom: 16px; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; }
+    .tag-list li {
+      font-size: 0.78rem;
+      background: #f1f5f9;
+      color: #475569;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    /* Audit Preview Section */
+    .alt-bg { background: #ffffff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.92rem; }
+    th, td { padding: 14px 16px; border-bottom: 1px solid var(--border); }
+    th { background: #f8fafc; color: var(--dark); font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .pill-high { background: #fee2e2; color: #b91c1c; }
+    .pill-med { background: #fef3c7; color: #b45309; }
+    .pill-ok { background: #d1fae5; color: #047857; }
+
+    /* Pricing Packages */
+    .price-card { display: flex; flex-direction: column; justify-content: space-between; }
+    .price-card.featured { border: 2px solid var(--primary); position: relative; }
+    .popular-tag {
+      position: absolute;
+      top: -12px;
+      right: 20px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .price { font-size: 2rem; font-weight: 800; color: var(--dark); margin: 8px 0 4px; }
+    .turnaround { font-size: 0.85rem; color: var(--success); font-weight: 600; margin-bottom: 16px; }
+    .check-list { list-style: none; margin-bottom: 22px; }
+    .check-list li {
+      padding: 6px 0;
+      font-size: 0.92rem;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .check-list li:last-child { border-bottom: none; }
+
+    /* Bottom CTA Banner */
+    .cta-box {
+      background: var(--dark);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 48px 28px;
+      text-align: center;
+    }
+    .cta-box h2 { font-size: 1.75rem; margin-bottom: 12px; }
+    .cta-box p { color: #cbd5e1; max-width: 560px; margin: 0 auto 24px; }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+    }
   </style>
 </head>
 <body>
-  <header>
-    <h1>Fast, Clean Web Fixes &amp; Structured Research</h1>
-    <p>Browser-built landing pages, UX/SEO audit reports, and verified spreadsheets delivered on schedule.</p>
-    <a class="btn" href="#services">View Sample Deliverables</a>
-  </header>
 
-  <main class="container" id="services">
-    <div class="grid">
-      <div class="card">
-        <h2>Web &amp; GitHub Setup</h2>
-        <p>Responsive HTML/CSS cleanup, UX bug audits, README documentation, and clean repository structure.</p>
-      </div>
-      <div class="card">
-        <h2>Lead &amp; Market Research</h2>
-        <p>Verified business lists, competitor pricing tables, and organized Google Sheets or CSV files.</p>
-      </div>
-      <div class="card">
-        <h2>SEO Content Formatting</h2>
-        <p>Clear, structured articles, comparisons, and guides formatted cleanly in Google Docs or Markdown.</p>
+  <nav>
+    <div class="nav-inner">
+      <a class="brand" href="#">Web<span>&amp;</span>Research Studio</a>
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#audit-sample">Audit Sample</a>
+        <a href="#packages">Packages</a>
+        <a class="nav-cta" href="https://github.com/alinaswej/website-ux-audit-and-landing-demo" target="_blank" rel="noopener">View Repo</a>
       </div>
     </div>
+  </nav>
+
+  <header>
+    <div class="badge">48–72 Hour Fixed-Price Delivery</div>
+    <h1>Fast, Clean Web Fixes, UX Audits &amp; Structured Research</h1>
+    <p>Browser-built responsive landing pages, actionable website bug reports, and verified spreadsheets delivered cleanly with zero bloat.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#packages">Explore Service Packages</a>
+      <a class="btn btn-outline" href="#audit-sample">See Live Audit Sample</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="container" id="services">
+      <div class="section-head">
+        <h2>Core Deliverables</h2>
+        <p>Focused, high-utility work built directly for founders, small businesses, and lean teams.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon-box">01</div>
+          <h3>Web &amp; GitHub Setup</h3>
+          <p>Responsive HTML/CSS layout fixes, UX bug audits, clean README documentation, and GitHub Pages deployment.</p>
+          <ul class="tag-list">
+            <li>HTML5 / CSS3</li>
+            <li>Mobile Fixes</li>
+            <li>GitHub Pages</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="icon-box">02</div>
+          <h3>Lead &amp; Market Research</h3>
+          <p>Verified B2B contact lists, competitor pricing comparisons, and duplicate-free Google Sheets or CSV exports.</p>
+          <ul class="tag-list">
+            <li>B2B Leads</li>
+            <li>Pricing Audits</li>
+            <li>Google Sheets</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="icon-box">03</div>
+          <h3>SEO Content Formatting</h3>
+          <p>Scannable articles, product comparisons, and structured guides with clean headings and on-page metadata.</p>
+          <ul class="tag-list">
+            <li>Meta Tags</li>
+            <li>Clean Structure</li>
+            <li>Google Docs / MD</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt-bg" id="audit-sample">
+      <div class="container">
+        <div class="section-head">
+          <h2>Sample UX &amp; Technical Audit Preview</h2>
+          <p>Every audit includes clear severity ratings, root causes, and ready-to-apply fixes.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Area</th>
+                <th>Severity</th>
+                <th>Issue Identified</th>
+                <th>Recommended Fix</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Mobile Viewport</strong></td>
+                <td><span class="pill pill-high">High</span></td>
+                <td>Fixed-width containers cause horizontal scrolling on phones</td>
+                <td>Add viewport meta tag and responsive CSS Grid/Flexbox</td>
+              </tr>
+              <tr>
+                <td><strong>CTA Contrast</strong></td>
+                <td><span class="pill pill-med">Medium</span></td>
+                <td>Primary action button blends into hero background</td>
+                <td>Apply high-contrast accent color and clear hover state</td>
+              </tr>
+              <tr>
+                <td><strong>SEO &amp; Alt Text</strong></td>
+                <td><span class="pill pill-ok">Quick Win</span></td>
+                <td>Missing descriptive image alt attributes and H1 hierarchy</td>
+                <td>Structure single H1 and add concise alt descriptions</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="packages">
+      <div class="section-head">
+        <h2>Transparent Fixed-Price Packages</h2>
+        <p>Clear scope, fast turnaround, and ready-to-use files upon delivery.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card price-card">
+          <div>
+            <h3>UX &amp; SEO Site Audit</h3>
+            <div class="price">$25</div>
+            <div class="turnaround">Delivered in 24–48 hours</div>
+            <ul class="check-list">
+              <li>10-point mobile, UX &amp; SEO review</li>
+              <li>Prioritized severity table</li>
+              <li>Actionable code &amp; copy fixes</li>
+            </ul>
+          </div>
+          <a class="btn" href="https://github.com/alinaswej/website-ux-audit-and-landing-demo/blob/main/website-audit-report.md" target="_blank" rel="noopener">View Sample Audit</a>
+        </div>
+
+        <div class="card price-card featured">
+          <div class="popular-tag">Most Requested</div>
+          <div>
+            <h3>Landing Page &amp; Repo Setup</h3>
+            <div class="price">$55</div>
+            <div class="turnaround">Delivered in 48–72 hours</div>
+            <ul class="check-list">
+              <li>Responsive single-page HTML/CSS build</li>
+              <li>Clean GitHub repo &amp; README docs</li>
+              <li>Live GitHub Pages hosting setup</li>
+            </ul>
+          </div>
+          <a class="btn" href="https://github.com/alinaswej/website-ux-audit-and-landing-demo" target="_blank" rel="noopener">Inspect Source Code</a>
+        </div>
+
+        <div class="card price-card">
+          <div>
+            <h3>B2B Lead &amp; Pricing Sheet</h3>
+            <div class="price">$30</div>
+            <div class="turnaround">Delivered in 48 hours</div>
+            <ul class="check-list">
+              <li>25+ verified company &amp; contact rows</li>
+              <li>Side-by-side competitor pricing tab</li>
+              <li>Clean, share-ready Google Sheet / CSV</li>
+            </ul>
+          </div>
+          <a class="btn" href="#services">See Research Scope</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="cta-box">
+        <h2>Need Clean Execution Without Agency Overhead?</h2>
+        <p>Explore the full repository files—including the raw HTML/CSS source, README documentation, and markdown audit report.</p>
+        <a class="btn" href="https://github.com/alinaswej/website-ux-audit-and-landing-demo" target="_blank" rel="noopener">Open Full GitHub Repository</a>
+      </div>
+    </section>
   </main>
 
   <footer>
-    Sample Demo Repository — Built for Portfolio Showcase
+    Portfolio Showcase — Built by Alinaswe Mbewe &bull; Clean Web, Research &amp; Content Deliverables
   </footer>
+
 </body>
 </html>
